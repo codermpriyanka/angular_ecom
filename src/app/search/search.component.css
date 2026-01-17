@@ -1,0 +1,27 @@
+.search-card{
+    margin-top: 20px;
+    margin-right: 25px;
+    margin-bottom: 20px;
+    border: 1px solid #ddd;
+}
+.search-card img{
+    height: 200px;
+    width: 100%;
+    object-fit: contain;
+    padding: 10px;
+}
+.search-card-details{
+    border-top: 1px solid #ddd;
+    border-bottom: 1px solid #ddd;
+}
+.name-head{
+    margin: 0;
+    text-align: center;
+    font-size: 20px;
+    font-weight: 600px;
+}
+
+.search-footer{
+    display: flex;
+    gap: 1rem;
+}

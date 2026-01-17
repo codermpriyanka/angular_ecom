@@ -1,0 +1,34 @@
+
+<div class="container">
+    <table class="table table-bordered text-center m-5">
+        <thead>
+            <tr>
+                <th *ngFor="let h of headerarray">{{h}}</th>
+            </tr>
+        </thead>
+            <tbody *ngIf="productList.length>0; else noTable">
+                <tr *ngFor="let data of productList; let i=index">
+                    <td>{{i+1}}</td>
+                    <td>{{data.productName}}</td>
+                    <td>{{data.productCategory}}</td>
+                    <td>{{data.prouctDesc}}</td>
+                    <td><img [src]="data.productImage" width="250" height="250" alt="productImage"/></td>
+                    <td>{{data.productPrice}}</td>
+                     <td><i class="fas fa-edit mr-2" routerLink="/seller-update-product/{{data.id}}"></i>
+                        
+                        <i class="fa-solid fa-trash" (click)="dltProduct(data.id)"></i></td>
+                </tr>
+            </tbody>
+        
+        <ng-template #noTable>
+            <tbody>
+                <tr>
+                    <td colspan="7">
+                        No Data Added.
+                    </td></tr>
+            </tbody>
+        </ng-template>
+        
+    </table>
+</div>
+<app-success-modal [inputJson]="successMsg"></app-success-modal>

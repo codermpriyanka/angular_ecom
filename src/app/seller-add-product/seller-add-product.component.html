@@ -1,0 +1,35 @@
+
+<div class="container justify-content-center align-items-center seller-product-form mt-5">
+   <form #sellerProductForm="ngForm"(ngSubmit)=submitSellerForm(sellerProductForm)>
+    <label>Product Name:-</label>
+    <div class="form-group">  
+        <input type="text" class="form-control" name="productName" required [(ngModel)]="productName"#refProduct="ngModel">
+    <small class="text-danger" *ngIf="refProduct.touched && refProduct.invalid">Product Name Required</small>
+    </div>
+    <label for="">Product Category:-</label>
+    <div class="form-group">
+        <input type="text" class="form-control" [(ngModel)]="productCategory" required name="productCategory" #refProductCat="ngModel">
+    <small *ngIf="refProductCat.touched && refProductCat.invalid">Product Category is Required.</small>
+    </div>
+    <label>Product Description:-</label>
+    <div class="form-group">  
+        <textarea type="text" class="form-control" name="prouctDesc" required [(ngModel)]="prouctDesc"#refProductdesc="ngModel">
+        </textarea>
+    <small class="text-danger" *ngIf="refProductdesc.touched && refProductdesc.invalid">Product Desc. Required</small>
+    </div>
+    <label>Product Image:-</label>
+    <div class="form-group">  
+        <input type="text" class="form-control" name="productImage" required [(ngModel)]="productImage"#refProductimage="ngModel">
+    <small class="text-danger" *ngIf="refProductimage.touched && refProductimage.invalid">Product image Required</small>
+    </div>
+    <label>Product Price:-</label>
+    <div class="form-group">  
+        <input type="text" class="form-control" name="productPrice" required [(ngModel)]="productPrice"#refProductprice="ngModel">
+    <small class="text-danger" *ngIf="refProductprice.touched && refProductprice.invalid">Product Price Required</small>
+    </div>
+    <div class="form-group text-center">
+        <button class="btn btn-primary" >Submit</button>
+    </div>
+   </form>
+</div>
+<app-success-modal [inputJson]="sucessMsg"></app-success-modal>

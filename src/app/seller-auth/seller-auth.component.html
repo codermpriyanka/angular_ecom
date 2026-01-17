@@ -1,0 +1,119 @@
+<div class="container py-4">
+    <div  *ngIf="!signUp" class="card shadow-lg">
+<div class="card-header">
+    <h4 class="text-center text-primary">Seller Sign-UP Form</h4>
+</div>
+<div class="card-body">
+    <form #sellerForm="ngForm" (ngSubmit)="submitSellerForm(sellerForm)">
+        <div class="container">
+            <div class="form-group">
+                <div class="d-flex align-item-center ml-auto">
+                    <input class="form-control" [(ngModel)]="firstName" placeholder="Firstname" name="firstName" required #refFirstName="ngModel">
+                    <span class="text-danger">*</span>
+                </div>
+                <small class="text-danger" *ngIf="refFirstName.touched && refFirstName.invalid">FirstName Required</small>
+            </div>
+            <div class="form-group">
+              <div class="d-flex align-item-center ml-auto">
+                <input class="form-control" name="lastname" [(ngModel)]="lastName" placeholder="Lastname" required #refLastname="ngModel">
+                <span class="text-danger">*</span>
+              </div>
+              <small class="text-danger" *ngIf="refLastname.touched && refLastname.invalid">LastName is required</small>
+            </div>
+            <div class="form-group">
+                <div class="d-flex align-items-center ml-auto">
+                    <input type="tel" maxlength="10" class="form-control"[(ngModel)]="mobileNumber" name="mobileNumber" placeholder="Mobile Number" required #mobileRef="ngModel" (keypress)="allowOnlyDigits($event)">
+                    <span class="text-danger ml-2">*</span>
+            
+                </div>
+                <small class="text-danger" *ngIf="mobileRef.touched && mobileRef.invalid">Please Enter a Valid 10 digit Mobile Number</small>
+            </div>
+            <div class="form-group">
+                <div class="d-flex align-items-center ml-auto">
+                <input type="text" class="form-control"[(ngModel)]="emailId" name="emailId" placeholder="Email Id" required #emailRef="ngModel">
+                <span class="text-danger ml-2">*</span>
+               
+                </div>
+                <small class="text-danger" *ngIf="emailRef.touched && emailRef.invalid">Email Required</small>
+            </div>
+            <div class="form-group">
+                <div class="d-flex align-items-center ml-auto">
+                <input type="text" class="form-control"[(ngModel)]="crpassword" name="crpassword" placeholder="Create Password" required #passwordRef="ngModel" pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?#&amp;])[A-Za-z\d@$!%*?#&amp;]{8,}$"
+                >
+                <span class="text-danger ml-2">*</span>
+                </div>
+                <small class="text-danger" *ngIf="passwordRef.touched && passwordRef.invalid">Password Must Contains Uppercase,Lowercase,Number & Special Character.</small>
+
+            </div>
+            <div class="form-group">
+                <div class="d-flex align-items-center ml-auto">
+                <input type="text" class="form-control"[(ngModel)]="copassword" name="copassword" placeholder="Confirm Password" required #copassRef="ngModel">
+                <span class="text-danger ml-2">*</span>
+                </div>
+                <small class="text-danger" *ngIf="copassRef.touched && copassRef.invalid">Confirm Password Required</small>
+<small *ngIf="copassRef.touched && copassRef.invalid && crpassword!==copassword">Confirm Password Must be match to Password.</small>
+            </div>
+            <div class="form-group text-center">
+            <button type="submit" [disabled]="sellerForm.invalid" class="btn btn-primary">SignUP</button>
+            </div>
+            <div class="form-group text-center text-danger">
+                <span class="text-muted">Already a user?</span><a class="text-primary ml-1" (click)="forLogin()">Click here to Login</a>
+            </div>
+        </div>
+     </form>
+</div>
+    </div>
+    <!-- Login Form -->
+     <div *ngIf="signUp" class="card shadow-lg" >
+        <div class="card-header">
+            <h4 class="text-center text-primary"> Seller Login Form</h4>
+           
+        </div>
+        <div class="card-body">
+            <span *ngIf="wrongCred" class="text-danger d-block text-right">Wrong Credential</span>
+<form #loginForm="ngForm" (ngSubmit)="loginFormSubmit(loginForm)">
+<div class="container">
+<div class="form-group">
+    <label>Email Id:</label>
+    <input class="form-control" [(ngModel)]="logemailId" name="logemailId" #refloginemail="ngModel" required>
+<span *ngIf="refloginemail.touched && refloginemail.invalid">Please Enter Correct Email Id</span>
+</div>
+<div class="form-group">
+    <label>Password:</label>
+    <input class="form-control" [(ngModel)]="loginpassword" name="loginpassword" #refloginpass="ngModel" required>
+<span *ngIf="refloginpass.touched && refloginpass.invalid">Please Enter Correct Password</span>
+</div>
+<div class="form-group text-center">
+    <button type="submit" [disabled]="loginForm.invalid" class="btn btn-primary" >Login</button>
+</div>
+<div class="form-group text-center">
+   <span class="text-muted">Dont have an Account? </span><a class="ml-1 text-primary cursor-pointer" (click)="forsignUp()">Click here to SignUP</a>
+</div>
+
+</div>
+</form>
+        </div>
+     </div>
+    
+ <div class="popup-overlay" *ngIf="selsignSucccessModal"></div>
+ <div class="modal show" *ngIf="selsignSucccessModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header bg-primary">
+                <h5 class="modal-title w-100 text-center">Success Msg</h5>
+                <button class="btn" type="button" (click)="closeSignupModal()">&times;</button>
+            </div>
+            <div class="modal-body text-center">
+                You are successfully Signed Up.<a class="text-primary cursor-pointer" (click)="login()">Click here to Login.</a>
+            </div>
+        </div>
+
+    </div> 
+ </div>
+
+</div>
+
+
+
+
+

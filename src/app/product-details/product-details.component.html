@@ -1,0 +1,20 @@
+<div class="container">
+    <div class="row product-card" *ngIf="productList">
+        <div class="col-md-4">
+            <img src="{{productList.productImage}}" alt="image">
+        </div>
+        <div class="col-md-8 product-details-data">
+            <h4>{{productList.productName}}</h4>
+            <p>Price:{{productList.productPrice}}</p>
+            <p>Category:{{productList.productCategory}}</p>
+            <div class="add-details">
+                <button>Add To Cart</button><button>Buy Now</button>
+            </div>
+            <div class="count-data">
+                <button>+</button>
+                <p>1</p>
+                <button>-</button>
+            </div>
+        </div>
+    </div>
+</div>

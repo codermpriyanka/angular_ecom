@@ -1,0 +1,11 @@
+<div class="modal fade show" *ngIf="popShow">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">{{popHeader}}</h4>
+            </div>
+            <div class="modal-body">{{popMsg}}</div>
+            <div class="modal-footer"><button class="btn btn-sm btn-danger" (click)="closeModal()">Close</button></div>
+        </div>
+    </div>
+</div>

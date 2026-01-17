@@ -1,0 +1,48 @@
+<nav class="navbar navbar-expand-sm navbar-dark bg-dark">
+    <div class="container">
+        <a routerLink="/" class="navbar-brand">Flipkart</a>
+        <button class="navbar-toggler" data-toggle="collapse" data-target="#navbarid">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div [ngSwitch]="menuType" class="collapse navbar-collapse" id="navbarid">
+           <form action="" class="inline mx-auto w-50" (ngSubmit)="searchObjects()">
+                <input type="text" class="form-control w-100" placeholder="Search for products, brands and more" (keyup)="searchProducts($event)"(blur)="searchProductsblur()" name="searchedProd" [(ngModel)]="searchedProd">
+                <ul class="auto-suggest-products" *ngIf="searchProductsonHeade">
+                    <li *ngFor="let prod of searchProductsonHeade"><a (click)="searchActual(prod.productName)">{{prod.productName}}</a></li>
+                </ul>
+                  
+        </form>
+         
+            <ul *ngSwitchCase="'default'" class="navbar-nav ml-auto">
+                <li class="nav-item">
+                    <a routerLink="/" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a routerLink="seller-auth" class="nav-link">Seller</a>
+                </li>
+                <li class="nav-item">
+                    <a href="" class="nav-link">Login</a>
+                </li>
+                <li class="nav-item">
+                    <a href="" class="nav-link">Cart</a>
+                </li>
+            </ul>
+            <ul *ngSwitchCase="'seller'" class="navbar-nav ml-auto">
+                <li class="nav-item">
+                    <a routerLink="seller-add-product" class="nav-link">Add Product</a>
+                </li>
+                <li class="nav-item">
+                    <a routerLink="seller-dashboard" class="nav-link">Product List</a>
+                </li>
+                <li class="nav-item">
+                    <a href="" (click)="logOut()" class="nav-link">Logout</a>
+                </li>
+                <li class="nav-item">
+                    <a href="" class="nav-link">{{sellerName}}</a>
+                </li>
+                
+            </ul>
+        </div>
+       
+    </div>
+</nav>

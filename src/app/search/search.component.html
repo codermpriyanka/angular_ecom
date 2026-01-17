@@ -1,0 +1,25 @@
+<div class="container">
+    <div class="row">
+        <div class="col-md-3" *ngFor="let data of searchedProducts">
+            <div class="search-card">
+                <a routerLink="/product-details/{{data.id}}"> <img src="{{data.productImage}}"></a>
+               
+                <div class="search-card-details">
+                  
+                        <h6 class="name-head">{{data.productName}}</h6>
+                    
+                    <div class="search-price">
+                        <h6 class="text-center">{{data.productPrice}}</h6>
+                    </div>
+                    <div class="search-color">
+<h6 class="text-center">red</h6>
+                    </div>
+                </div>
+                <div class="search-footer">
+                    <a href=""><i class="fa fa-eye" aria-hidden="true"></i>View Details</a>
+                    <a href=""><i class="fa-solid fa-cart-shopping"></i>Add To Cart</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

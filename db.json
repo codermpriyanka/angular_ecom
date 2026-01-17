@@ -1,0 +1,129 @@
+{
+  "seller": [
+    {
+      "firstName": "Priyanka",
+      "lastname": "Muduli",
+      "mobileNumber": "7897897897",
+      "emailId": "pm7894061@gmail.com",
+      "crpassword": "Priyanka@123",
+      "copassword": "Priyanka@123",
+      "id": 1
+    },
+    {
+      "firstName": "Raj",
+      "lastname": "Kumar",
+      "mobileNumber": "7878787878",
+      "emailId": "raj@gmail.com",
+      "crpassword": "Raj@78940",
+      "copassword": "Raj@78940",
+      "id": 2
+    },
+    {
+      "firstName": "priyanka1",
+      "lastname": "muduli1",
+      "mobileNumber": "7897897897",
+      "emailId": "priyanka@gmail.com",
+      "crpassword": "Priyanka@123",
+      "copassword": "Priyanka@123",
+      "id": 3
+    }
+  ],
+  "products": [
+    {
+      "productName": "Lpatop",
+      "productCategory": "Electronics",
+      "prouctDesc": "Laptop of cateogory",
+      "productImage": "assets/images/image3.jpg",
+      "productPrice": "780000",
+      "id": 1
+    },
+    {
+      "productName": "Mobile",
+      "productCategory": "Electronics",
+      "prouctDesc": "Mobile",
+      "productImage": "assets/images/mobile.jpg",
+      "productPrice": "1,75,000",
+      "id": 2
+    },
+    {
+      "productName": "Tv",
+      "productCategory": "Electronics",
+      "prouctDesc": "Electronics ",
+      "productImage": "assets/images/tv i.jpg",
+      "productPrice": "33,000",
+      "id": 3
+    },
+    {
+      "productName": "PS4",
+      "productCategory": "Gaming",
+      "prouctDesc": "Gaming equipement",
+      "productImage": "assets/images/ps.png",
+      "productPrice": "10000",
+      "id": 4
+    },
+    {
+      "productName": "Side Table",
+      "productCategory": "Furniture",
+      "prouctDesc": "Home Appliance",
+      "productImage": "assets/images/sidetable.jpeg",
+      "productPrice": "1000",
+      "id": 5
+    },
+    {
+      "productName": "Mars Foundation",
+      "productCategory": "Makeup",
+      "prouctDesc": "Makeup product",
+      "productImage": "assets/images/foundation.jpeg",
+      "productPrice": "500",
+      "id": 6
+    },
+    {
+      "productName": "Blush",
+      "productCategory": "Makeup",
+      "prouctDesc": "Makeup",
+      "productImage": "assets/images/blush.jpeg",
+      "productPrice": "500",
+      "id": 7
+    },
+    {
+      "productName": "Watch",
+      "productCategory": "Electronics",
+      "prouctDesc": "Watch",
+      "productImage": "assets/images/watch.jpg",
+      "productPrice": "20000",
+      "id": 8
+    },
+    {
+      "productName": "One piece ",
+      "productCategory": "Dress",
+      "prouctDesc": "Dress",
+      "productImage": "assets/images/dress2.png",
+      "productPrice": "2000",
+      "id": 9
+    },
+    {
+      "productName": "Google Pixel",
+      "productCategory": "Mobile",
+      "prouctDesc": "Mobile",
+      "productImage": "assets/images/mobile1.jpeg",
+      "productPrice": "20000",
+      "id": 10
+    },
+    {
+      "productName": "I phone 17",
+      "productCategory": "Mobile",
+      "prouctDesc": "Mobile",
+      "productImage": "assets/images/mobile2.png",
+      "productPrice": "75000",
+      "id": 11
+    },
+    {
+      "productName": "I phone 15",
+      "productCategory": "Mobile",
+      "prouctDesc": "Mobile",
+      "productImage": "assets/images/mobile3.png",
+      "productPrice": "50000",
+      "id": 12
+    }
+  ]
+}

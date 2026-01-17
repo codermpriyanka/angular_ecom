@@ -1,0 +1,22 @@
+import { Injectable } from '@angular/core';
+import {HttpClient} from '@angular/common/http'
+import { logIn, SignUp } from '../sign-up';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class SellerService {
+
+    constructor(private http:HttpClient) { }
+    // seller signup api
+    sellerSignup(data:SignUp){
+    return this.http.post('http://localhost:3000/seller',data)
+    }
+    //userLoginAPI
+    sellerLogin(data:logIn){
+return this.http.get(`http://localhost:3000/seller?emailId=${data.logemailId}&copassword=${data.loginpassword}`)
+    }
+
+
+  }
+ 

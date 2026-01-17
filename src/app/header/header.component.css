@@ -1,0 +1,16 @@
+.auto-suggest-products{
+    position: absolute;
+    background-color: white;
+    z-index: 10;
+    width: 512px;
+    border-radius: 10px;
+    top: 50px;
+}
+
+.auto-suggest-products li{
+    list-style: none;
+}
+
+.auto-suggest-products li a{
+    cursor: pointer;
+}
