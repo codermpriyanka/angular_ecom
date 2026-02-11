@@ -1,0 +1,77 @@
+<div class="container">
+  <form
+    *ngIf="!userLogin"
+    action=""
+    [formGroup]="userSignupForm"
+    (ngSubmit)="submitUserSignup()"
+  >
+    <h4>Signup form</h4>
+    <div class="form-group">
+      <label for="firstname">First Name</label>
+      <input type="text" class="form-control" formControlName="firstName" />
+      <small *ngIf="userSignupForm.controls.firstName.invalid && userSignupForm.controls.firstName.touched" class="text-danger">Firstname should be like Abc</small>
+    </div>
+    <div class="form-group">
+      <label for="lastname">Last Name</label>
+      <input type="text" class="form-control" formControlName="lastName" />
+    </div>
+    <div class="form-group">
+      <label for="mobilenumber">Mobile Number</label>
+      <input type="text" class="form-control" formControlName="mobileNumber" maxlength="10" />
+      <small *ngIf="userSignupForm.controls.mobileNumber.touched && userSignupForm.controls.mobileNumber.invalid" class="text-danger">Please Write correct Mobile Number</small>
+    </div>
+    <div class="form-group">
+      <label for="emailid">EmailId</label>
+      <input type="email" class="form-control" formControlName="emailId" />
+      <small *ngIf="userSignupForm.controls.emailId.touched && userSignupForm.controls.emailId.invalid" class="text-danger">Please enter Correct email id.</small>
+    </div>
+    <div class="form-group">
+      <label for="password">Password</label>
+      <input type="text" class="form-control" formControlName="password" />
+      <small *ngIf="userSignupForm.controls.password.touched && userSignupForm.controls.password.invalid" class="text-danger">Password format must be One Capital Letter,One small letter,one number & one special Character.Length must be minimum 8 .</small>
+    </div>
+    <div class="form-group">
+      <label for="confirmpassword">Confirm Password</label>
+      <input
+        type="text"
+        class="form-control"
+        formControlName="confirmPassword"
+      />
+      <small class="text-danger" *ngIf="userSignupForm.controls.confirmPassword.touched && userSignupForm.controls.confirmPassword.invalid">Please enter confirm password.</small>
+      <small class="text-danger" *ngIf="userSignupForm.controls.confirmPassword.touched && userSignupForm.controls.password.value !=userSignupForm.controls.confirmPassword.value">Password must be equal to Confirm Password</small>
+    </div>
+    <div class="form-group text-center">
+      <button [disabled]="userSignupForm.invalid" class="btn btn-success">Submit</button>
+      <p>
+        Already Have an Account?
+        <a (click)="loinUserForm()">Click Here To Login.</a>
+      </p>
+    </div>
+  </form>
+
+  <form
+    *ngIf="userLogin"
+    action=""
+    [formGroup]="userloginForm"
+    (ngSubmit)="submitUserLoginForm()">
+    <h4>Login form</h4>
+    <h6 *ngIf="loginValid" class="text-danger">Invalid Credentials</h6>
+    <div class="form-group">
+      <label for="mailid">Mail Id</label>
+      <input type="text" class="form-control" formControlName="loginMailid" />
+      <small class="text-danger" *ngIf="userloginForm.controls.loginMailid.touched && userloginForm.controls.loginMailid.invalid">Please Enter correct Mail id.</small>
+    </div>
+    <div class="form-group">
+      <label for="password">Password</label>
+      <input type="text" class="form-control" formControlName="loginPassword" />
+    </div>
+    <div class="form-group">
+      <button class="btn btn-secondary" [disabled]="userloginForm.invalid && loginValid">Submit</button>
+      <p>
+        Don't Have an Account?
+        <a (click)="signUpForm()">Click Here To Register.</a>
+      </p>
+    </div>
+  </form>
+</div>
+<app-success-modal [inputJson]="sucessMsg"></app-success-modal>

@@ -9,6 +9,10 @@ import { SellerAddProductComponent } from './seller-add-product/seller-add-produ
 import { SellerUpdateProductComponent } from './seller-update-product/seller-update-product.component';
 import { SearchComponent } from './search/search.component';
 import { ProductDetailsComponent } from './product-details/product-details.component';
+import { UserAuthComponent } from './user-auth/user-auth.component';
+import { CartDetailsComponent } from './cart-details/cart-details.component';
+import { CheckoutComponent } from './checkout/checkout.component';
+import { MyOrderComponent } from './my-order/my-order.component';
 
 
 const routes: Routes = [
@@ -19,7 +23,11 @@ const routes: Routes = [
   {path:'seller-add-product',component:SellerAddProductComponent,canActivate:[AuthGuard]},
   {path:'seller-update-product/:id',component:SellerUpdateProductComponent,canActivate:[AuthGuard]},
   {path:'search-products/:query',component:SearchComponent},
-  {path:'product-details/:productid',component:ProductDetailsComponent,canActivate:[AuthGuard]}
+  {path:'product-details/:productid',component:ProductDetailsComponent,canActivate:[AuthGuard]},
+  {path:'user-auth',component:UserAuthComponent},
+  {path:'cart-page',component:CartDetailsComponent,canActivate:[AuthGuard]},
+  {path:"checkout",component:CheckoutComponent,canActivate:[AuthGuard]},
+  {path:"my-order",component:MyOrderComponent,canActivate:[AuthGuard]}
 ];
 
 @NgModule({

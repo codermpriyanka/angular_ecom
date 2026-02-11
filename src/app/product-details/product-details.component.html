@@ -8,12 +8,14 @@
             <p>Price:{{productList.productPrice}}</p>
             <p>Category:{{productList.productCategory}}</p>
             <div class="add-details">
-                <button>Add To Cart</button><button>Buy Now</button>
+                <button *ngIf="!removeCartBoolean" (click)="addToCart()">Add To Cart</button>
+                <button *ngIf="removeCartBoolean" (click)="removeCart(productList.id)">Remove Cart</button>
+                <button>Buy Now</button>
             </div>
             <div class="count-data">
-                <button>+</button>
-                <p>1</p>
-                <button>-</button>
+                <button (click)="handelCart('plus')">+</button>
+                <input type="text"[ngModel]="productQty">
+                <button (click)="handelCart('minus')">-</button>
             </div>
         </div>
     </div>

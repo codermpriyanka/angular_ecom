@@ -1,4 +1,5 @@
 import { Component, Input, OnInit, Output } from '@angular/core';
+import { Router } from '@angular/router';
 import { BehaviorSubject } from 'rxjs';
 
 @Component({
@@ -13,7 +14,7 @@ popMsg:string
 popClass:string
 popHeader:string="Message"
 popRoute:string=''
-  constructor() { }
+  constructor(private router:Router) { }
 
   ngOnInit() {
     this.getDetails()
@@ -25,11 +26,13 @@ popRoute:string=''
       this.popShow=res.popShow
       this.popMsg=res.popMsg
       this.popClass=res.popClass
-      this.popRoute=''
+      this.popRoute=res.popRoute
     })
   }
   closeModal(){
     this.popShow=false;
+    if(this.popRoute){
+this.router.navigate(['/'])
+    }
   }
-
 }

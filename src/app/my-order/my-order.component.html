@@ -1,0 +1,21 @@
+<div class="container py-4">
+    <div class="row">
+        <div class="col-md-3">Order</div>
+        <div class="col-md-2">Order Id</div>
+        <div class="col-md-2">Price</div>
+        <div class="col-md-2">Status</div>
+        <div class="col-md-3">Action</div>
+    </div>
+    <div class="row py-4" *ngFor="let ord of orderedData">
+        <div class="col-md-3">
+            <i class="fa-solid fa-cart-shopping"></i>
+        </div>
+        <div class="col-md-2">{{ord.id}}</div>
+        <div class="col-md-2">{{ord.cartPrice}}</div>
+        <div class="col-md-2">In Progress</div>
+        <div class="col-md-3">
+            <button class="btn btn-primary" (click)="cancelOrder(ord.id)">Cancel  Order</button>
+        </div>
+    </div>  
+   
+</div>

@@ -16,5 +16,15 @@ export interface sellerProd{
     productCategory:string,
     prouctDesc:string,
     productImage:string,
-    productPrice:string
+    productPrice:string,
+    productQty:number
 }
+export interface cartPrice{
+    price:number,
+    discount:number,
+    tax:number,
+    delivery:number,
+    total:number
+}
+
+
