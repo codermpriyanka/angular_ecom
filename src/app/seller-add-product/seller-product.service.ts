@@ -10,19 +10,19 @@ export class SellerProductService {
   constructor(private http:HttpClient) { }
 
   subSellerProduct(data:any){
-return this.http.post('http://localhost:3000/products',data)
+return this.http.post('https://ecommercedb-1.onrender.com/products',data)
   }
   productList(){
-    return this.http.get<sellerProd[]>('http://localhost:3000/products')
+    return this.http.get<sellerProd[]>('https://ecommercedb-1.onrender.com/products')
   }
   deleteProduct(id:any){
-    return this.http.delete(`http://localhost:3000/products/${id}`)
+    return this.http.delete(`https://ecommercedb-1.onrender.com/products/${id}`)
   }
 
   trendyProducts(){
-    return this.http.get('http://localhost:3000/products?_limit=8')
+    return this.http.get('https://ecommercedb-1.onrender.com/products?_limit=8')
   }
     trendySearchProducts(query:string){
-    return this.http.get(`http://localhost:3000/products?q=${query}`)
+    return this.http.get(`https://ecommercedb-1.onrender.com/products?q=${query}`)
   }
 }

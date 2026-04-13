@@ -10,7 +10,8 @@ export class ProductserviceService {
   constructor(private http:HttpClient) { }
 
   getProductsApi(id:string){
-    return this.http.get(`http://localhost:3000/products/${id}`)
+    // return this.http.get(`https://ecommercedb-1.onrender.com/products/${id}`)
+    return this.http.get(`https://ecommercedb-1.onrender.com/products/${id}`)
   }
   getCartItem(data:any){
 let cartData=[]
@@ -39,11 +40,12 @@ removeCartData(productId:number){
   }
 }
 postCartItems(cartData){
-  return this.http.post('http://localhost:3000/carts',cartData)
+  // return this.http.post('https://ecommercedb-1.onrender.com/carts',cartData)
+  return this.http.post('https://ecommercedb-1.onrender.com/carts',cartData)
 }
 // to access the cart details in different system we are doing this after saving in local storage
 getCartList(userId){
-  return this.http.get(`http://localhost:3000/carts?userId=${userId}`).subscribe((res)=>{
+  return this.http.get(`https://ecommercedb-1.onrender.com/carts?userId=${userId}`).subscribe((res)=>{
     console.log(res ,"getcartbody")
     if(res){
       this.cartItemLength.emit(res)
@@ -51,12 +53,12 @@ getCartList(userId){
   })
 }
 deleteCartItem(cartId:any){
-  return this.http.delete(`http://localhost:3000/carts/${cartId}`)
+  return this.http.delete(`https://ecommercedb-1.onrender.com/carts/${cartId}`)
 }
 
 
 deleteCartId(cartId:any){
-  return this.http.delete(`http://localhost:3000/carts/${cartId}`).subscribe((res)=>{
+  return this.http.delete(`https://ecommercedb-1.onrender.com/carts/${cartId}`).subscribe((res)=>{
     this.cartItemLength.emit([])
   })
 }

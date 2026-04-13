@@ -9,10 +9,10 @@ export class MyOrderServiceService {
   constructor(private http:HttpClient) { }
 
   myOrder(userId:any){
-    return this.http.get(`http://localhost:3000/orders?userId=${userId}`)
+    return this.http.get(`https://ecommercedb-1.onrender.com/orders?userId=${userId}`)
   }
   cancelOrder(orderid:any){
-    return this.http.delete(`http://localhost:3000/orders/${orderid}`)
+    return this.http.delete(`https://ecommercedb-1.onrender.com/orders/${orderid}`)
   }
 
 }

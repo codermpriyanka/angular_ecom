@@ -37,7 +37,7 @@ getCartDetails(){
     console.log(this.cartDetails ,"card details as per user id")
     this.cartDetails.forEach((item)=>{
       console.log(item.productPrice,item.quantity, "ppppp")
-  price=price+(Number(item.productPrice)*(item.quantity))
+  price=price+(Number(item.productPrice.replace(/,/g, '')) *(item.quantity))
     })
     console.log(Number(price) ,"priceeee")
     this.cartPrice.price=price

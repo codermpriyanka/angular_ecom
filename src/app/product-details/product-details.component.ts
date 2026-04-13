@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { ProductserviceService } from './productservice.service';
 
 @Component({
@@ -15,7 +15,7 @@ cartQuantity:number;
 removeCartBoolean:boolean=false;
 cartData:any
 
-  constructor(private router:ActivatedRoute,private productdetailservice:ProductserviceService) { }
+  constructor(private router:ActivatedRoute,private productdetailservice:ProductserviceService,private route:Router) { }
 
   ngOnInit() {
   this.productid=this.router.snapshot.paramMap.get('productid')
@@ -109,12 +109,12 @@ this.removeCartBoolean=true
 
 removeCart(productID:number){
   let loggedinUser =localStorage.getItem("loggedinUser")
-    let userId=JSON.parse(loggedinUser)[0].id
-    if(!userId){
+    if(!loggedinUser){
       console.log(productID ,"remove productid")
       this.productdetailservice.removeCartData(productID)
       this.removeCartBoolean=false;
     } else{
+      let userId=JSON.parse(loggedinUser)[0].id
       this.productdetailservice.deleteCartItem(this.cartData).subscribe((res)=>{
         console.log(res)
         if(res){
@@ -125,5 +125,9 @@ removeCart(productID:number){
       })
     }
 
+}
+
+buyNow(){
+  this.route.navigate(['/cart-page'])
 }
 }

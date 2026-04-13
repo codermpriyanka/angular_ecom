@@ -1,119 +1,260 @@
-<div class="container py-4">
-    <div  *ngIf="!signUp" class="card shadow-lg">
-<div class="card-header">
-    <h4 class="text-center text-primary">Seller Sign-UP Form</h4>
-</div>
-<div class="card-body">
-    <form #sellerForm="ngForm" (ngSubmit)="submitSellerForm(sellerForm)">
-        <div class="container">
-            <div class="form-group">
-                <div class="d-flex align-item-center ml-auto">
-                    <input class="form-control" [(ngModel)]="firstName" placeholder="Firstname" name="firstName" required #refFirstName="ngModel">
-                    <span class="text-danger">*</span>
-                </div>
-                <small class="text-danger" *ngIf="refFirstName.touched && refFirstName.invalid">FirstName Required</small>
-            </div>
-            <div class="form-group">
-              <div class="d-flex align-item-center ml-auto">
-                <input class="form-control" name="lastname" [(ngModel)]="lastName" placeholder="Lastname" required #refLastname="ngModel">
-                <span class="text-danger">*</span>
-              </div>
-              <small class="text-danger" *ngIf="refLastname.touched && refLastname.invalid">LastName is required</small>
-            </div>
-            <div class="form-group">
-                <div class="d-flex align-items-center ml-auto">
-                    <input type="tel" maxlength="10" class="form-control"[(ngModel)]="mobileNumber" name="mobileNumber" placeholder="Mobile Number" required #mobileRef="ngModel" (keypress)="allowOnlyDigits($event)">
-                    <span class="text-danger ml-2">*</span>
-            
-                </div>
-                <small class="text-danger" *ngIf="mobileRef.touched && mobileRef.invalid">Please Enter a Valid 10 digit Mobile Number</small>
-            </div>
-            <div class="form-group">
-                <div class="d-flex align-items-center ml-auto">
-                <input type="text" class="form-control"[(ngModel)]="emailId" name="emailId" placeholder="Email Id" required #emailRef="ngModel">
-                <span class="text-danger ml-2">*</span>
-               
-                </div>
-                <small class="text-danger" *ngIf="emailRef.touched && emailRef.invalid">Email Required</small>
-            </div>
-            <div class="form-group">
-                <div class="d-flex align-items-center ml-auto">
-                <input type="text" class="form-control"[(ngModel)]="crpassword" name="crpassword" placeholder="Create Password" required #passwordRef="ngModel" pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?#&amp;])[A-Za-z\d@$!%*?#&amp;]{8,}$"
-                >
-                <span class="text-danger ml-2">*</span>
-                </div>
-                <small class="text-danger" *ngIf="passwordRef.touched && passwordRef.invalid">Password Must Contains Uppercase,Lowercase,Number & Special Character.</small>
+<section
+  class="vh-100 bg-image"
+  style="
+    background-image: url('https://mdbcdn.b-cdn.net/img/Photos/new-templates/search-box/img4.webp');
+  "
+>
+  <div class="mask d-flex align-items-center h-100 gradient-custom-3">
+    <div class="container h-100">
+      <div class="row d-flex justify-content-center align-items-center h-100">
+        <div class="col-12 col-md-9 col-lg-7 col-xl-6">
+          <!-- SIGNUP FORM -->
+          <div *ngIf="!signUp" class="card modern-card">
+            <div class="card-body p-5">
+              <h2 class="text-uppercase text-center mb-4">Seller Sign Up</h2>
 
-            </div>
-            <div class="form-group">
-                <div class="d-flex align-items-center ml-auto">
-                <input type="text" class="form-control"[(ngModel)]="copassword" name="copassword" placeholder="Confirm Password" required #copassRef="ngModel">
-                <span class="text-danger ml-2">*</span>
+              <form
+                #sellerForm="ngForm"
+                (ngSubmit)="submitSellerForm(sellerForm)"
+              >
+                <div class="form-outline mb-3">
+                  <input
+                    type="text"
+                    class="form-control form-control-lg"
+                    [(ngModel)]="firstName"
+                    name="firstName"
+                    placeholder="First Name"
+                    required
+                    #refFirstName="ngModel"
+                  />
+                  <small
+                    class="text-danger"
+                    *ngIf="refFirstName.touched && refFirstName.invalid"
+                  >
+                    First name required
+                  </small>
                 </div>
-                <small class="text-danger" *ngIf="copassRef.touched && copassRef.invalid">Confirm Password Required</small>
-<small *ngIf="copassRef.touched && copassRef.invalid && crpassword!==copassword">Confirm Password Must be match to Password.</small>
+
+                <div class="form-outline mb-3">
+                  <input
+                    type="text"
+                    class="form-control form-control-lg"
+                    [(ngModel)]="lastName"
+                    name="lastname"
+                    placeholder="Last Name"
+                    required
+                    #refLastname="ngModel"
+                  />
+                  <small
+                    class="text-danger"
+                    *ngIf="refLastname.touched && refLastname.invalid"
+                  >
+                    Last name required
+                  </small>
+                </div>
+
+                <div class="form-outline mb-3">
+                  <input
+                    type="tel"
+                    maxlength="10"
+                    class="form-control form-control-lg"
+                    [(ngModel)]="mobileNumber"
+                    name="mobileNumber"
+                    placeholder="Mobile Number"
+                    required
+                    #mobileRef="ngModel"
+                    (keypress)="allowOnlyDigits($event)"
+                  />
+                  <small
+                    class="text-danger"
+                    *ngIf="mobileRef.touched && mobileRef.invalid"
+                  >
+                    Enter valid mobile number
+                  </small>
+                </div>
+
+                <div class="form-outline mb-3">
+                  <input
+                    type="email"
+                    class="form-control form-control-lg"
+                    [(ngModel)]="emailId"
+                    name="emailId"
+                    placeholder="Email"
+                    required
+                    #emailRef="ngModel"
+                  />
+                  <small
+                    class="text-danger"
+                    *ngIf="emailRef.touched && emailRef.invalid"
+                  >
+                    Email required
+                  </small>
+                </div>
+
+                <div class="form-outline mb-3">
+                  <input
+                    type="password"
+                    class="form-control form-control-lg"
+                    [(ngModel)]="crpassword"
+                    name="crpassword"
+                    placeholder="Password"
+                    required
+                    #passwordRef="ngModel"
+                    pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?#&]).{8,}$"
+                  />
+                  <small
+                    class="text-danger"
+                    *ngIf="passwordRef.touched && passwordRef.invalid"
+                  >
+                    Strong password required
+                  </small>
+                </div>
+
+                <div class="form-outline mb-3">
+                  <input
+                    type="password"
+                    class="form-control form-control-lg"
+                    [(ngModel)]="copassword"
+                    name="copassword"
+                    placeholder="Confirm Password"
+                    required
+                    #copassRef="ngModel"
+                  />
+
+                  <small
+                    class="text-danger"
+                    *ngIf="copassRef.touched && copassRef.invalid"
+                  >
+                    Confirm password required
+                  </small>
+
+                  <small
+                    class="text-danger"
+                    *ngIf="copassword && crpassword !== copassword"
+                  >
+                    Passwords do not match
+                  </small>
+                </div>
+
+                <div class="d-flex justify-content-center">
+                  <button
+                    type="submit"
+                    class="btn btn-success btn-block btn-lg gradient-custom-4"
+                    [disabled]="sellerForm.invalid"
+                  >
+                    Register
+                  </button>
+                </div>
+
+                <p class="text-center text-muted mt-4 mb-0">
+                  Already have an account?
+                  <a
+                    class="fw-bold text-body cursor-pointer"
+                    (click)="forLogin()"
+                  >
+                    <u>Login here</u>
+                  </a>
+                </p>
+              </form>
             </div>
-            <div class="form-group text-center">
-            <button type="submit" [disabled]="sellerForm.invalid" class="btn btn-primary">SignUP</button>
+          </div>
+
+          <!-- LOGIN FORM -->
+          <div *ngIf="signUp" class="card modern-card">
+            <div class="card-body p-5">
+              <h2 class="text-uppercase text-center mb-4">Seller Login</h2>
+
+              <span
+                *ngIf="wrongCred"
+                class="text-danger d-block text-center mb-3"
+              >
+                Wrong Credentials
+              </span>
+
+              <form #loginForm="ngForm" (ngSubmit)="loginFormSubmit(loginForm)">
+                <div class="form-outline mb-4">
+                  <input
+                    type="email"
+                    class="form-control form-control-lg"
+                    [(ngModel)]="logemailId"
+                    name="logemailId"
+                    placeholder="Email Address"
+                    required
+                    #refloginemail="ngModel"
+                  />
+
+                  <small
+                    class="text-danger"
+                    *ngIf="refloginemail.touched && refloginemail.invalid"
+                  >
+                    Valid email required
+                  </small>
+                </div>
+
+                <div class="form-outline mb-4">
+                  <input
+                    type="password"
+                    class="form-control form-control-lg"
+                    [(ngModel)]="loginpassword"
+                    name="loginpassword"
+                    placeholder="Password"
+                    required
+                    #refloginpass="ngModel"
+                  />
+
+                  <small
+                    class="text-danger"
+                    *ngIf="refloginpass.touched && refloginpass.invalid"
+                  >
+                    Password required
+                  </small>
+                </div>
+
+                <div class="d-flex justify-content-center">
+                  <button
+                    type="submit"
+                    class="btn btn-success btn-block btn-lg gradient-custom-4"
+                    [disabled]="loginForm.invalid"
+                  >
+                    Login
+                  </button>
+                </div>
+
+                <p class="text-center text-muted mt-4 mb-0">
+                  Don't have an account?
+                  <a
+                    class="fw-bold text-body cursor-pointer"
+                    (click)="forsignUp()"
+                  >
+                    <u>Sign up</u>
+                  </a>
+                </p>
+              </form>
             </div>
-            <div class="form-group text-center text-danger">
-                <span class="text-muted">Already a user?</span><a class="text-primary ml-1" (click)="forLogin()">Click here to Login</a>
-            </div>
+          </div>
         </div>
-     </form>
-</div>
+      </div>
     </div>
-    <!-- Login Form -->
-     <div *ngIf="signUp" class="card shadow-lg" >
-        <div class="card-header">
-            <h4 class="text-center text-primary"> Seller Login Form</h4>
-           
-        </div>
-        <div class="card-body">
-            <span *ngIf="wrongCred" class="text-danger d-block text-right">Wrong Credential</span>
-<form #loginForm="ngForm" (ngSubmit)="loginFormSubmit(loginForm)">
-<div class="container">
-<div class="form-group">
-    <label>Email Id:</label>
-    <input class="form-control" [(ngModel)]="logemailId" name="logemailId" #refloginemail="ngModel" required>
-<span *ngIf="refloginemail.touched && refloginemail.invalid">Please Enter Correct Email Id</span>
+  </div>
+</section>
+
+<div class="popup-overlay" *ngIf="selsignSucccessModal"></div>
+<div class="modal show" *ngIf="selsignSucccessModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header bg-primary">
+        <h5 class="modal-title w-100 text-center">Success Msg</h5>
+        <button class="btn" type="button" (click)="closeSignupModal()">
+          &times;
+        </button>
+      </div>
+      <div class="modal-body text-center">
+        You are successfully Signed Up.<a
+          class="text-primary cursor-pointer"
+          (click)="login()"
+          >Click here to Login.</a
+        >
+      </div>
+    </div>
+  </div>
 </div>
-<div class="form-group">
-    <label>Password:</label>
-    <input class="form-control" [(ngModel)]="loginpassword" name="loginpassword" #refloginpass="ngModel" required>
-<span *ngIf="refloginpass.touched && refloginpass.invalid">Please Enter Correct Password</span>
-</div>
-<div class="form-group text-center">
-    <button type="submit" [disabled]="loginForm.invalid" class="btn btn-primary" >Login</button>
-</div>
-<div class="form-group text-center">
-   <span class="text-muted">Dont have an Account? </span><a class="ml-1 text-primary cursor-pointer" (click)="forsignUp()">Click here to SignUP</a>
-</div>
-
-</div>
-</form>
-        </div>
-     </div>
-    
- <div class="popup-overlay" *ngIf="selsignSucccessModal"></div>
- <div class="modal show" *ngIf="selsignSucccessModal" tabindex="-1">
-    <div class="modal-dialog modal-lg">
-        <div class="modal-content">
-            <div class="modal-header bg-primary">
-                <h5 class="modal-title w-100 text-center">Success Msg</h5>
-                <button class="btn" type="button" (click)="closeSignupModal()">&times;</button>
-            </div>
-            <div class="modal-body text-center">
-                You are successfully Signed Up.<a class="text-primary cursor-pointer" (click)="login()">Click here to Login.</a>
-            </div>
-        </div>
-
-    </div> 
- </div>
-
-</div>
-
-
-
-
-

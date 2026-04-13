@@ -24,7 +24,7 @@ export class HeaderComponent implements OnInit {
   constructor(private router:Router,private SellerProductService:SellerProductService,private ProductserviceService:ProductserviceService) { }
 
   ngOnInit() {
-  
+    this.loggedinUser=localStorage.getItem("loggedinUser")
     this.router.events.subscribe((res)=>{
      if(res instanceof NavigationEnd){
       this.seller=localStorage.getItem("seller")
@@ -39,7 +39,6 @@ export class HeaderComponent implements OnInit {
         console.log(this.menuType)
       } else if(this.loginUser){
         this.menuType='user'
-        this.loggedinUser=localStorage.getItem("loggedinUser")
         this.userId=JSON.parse(this.loggedinUser)[0].id
         console.log(this.userId ,"user id header")
         this.ProductserviceService.getCartList(this.userId)
@@ -56,6 +55,8 @@ export class HeaderComponent implements OnInit {
     this.cartCount=cartItems.length
     console.log(this.cartCount,"cart")
   }
+ 
+  
   this.ProductserviceService.cartItemLength.subscribe((count)=>{
     this.cartCount=count.length
     console.log(this.cartCount ,"cartcount")
@@ -67,9 +68,17 @@ export class HeaderComponent implements OnInit {
     localStorage.removeItem('userFirstName')
     localStorage.removeItem('user')
     localStorage.removeItem("loggedinUser")
+    localStorage.removeItem("auth")
     this.router.navigate(['/'])
   }
 
+  cartOpen(){
+    if((this.loggedinUser) && (this.cartCount)>0){
+      this.router.navigate(['/cart-page'])
+    }else if(!this.loggedinUser){
+this.router.navigate(['/user-auth'])
+    }
+  }
   searchProducts(query:KeyboardEvent){
     if(query){
       const element=query.target as HTMLInputElement;

@@ -23,9 +23,9 @@ const routes: Routes = [
   {path:'seller-add-product',component:SellerAddProductComponent,canActivate:[AuthGuard]},
   {path:'seller-update-product/:id',component:SellerUpdateProductComponent,canActivate:[AuthGuard]},
   {path:'search-products/:query',component:SearchComponent},
-  {path:'product-details/:productid',component:ProductDetailsComponent,canActivate:[AuthGuard]},
+  {path:'product-details/:productid',component:ProductDetailsComponent},
   {path:'user-auth',component:UserAuthComponent},
-  {path:'cart-page',component:CartDetailsComponent,canActivate:[AuthGuard]},
+  {path:'cart-page',component:CartDetailsComponent},
   {path:"checkout",component:CheckoutComponent,canActivate:[AuthGuard]},
   {path:"my-order",component:MyOrderComponent,canActivate:[AuthGuard]}
 ];

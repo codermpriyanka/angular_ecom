@@ -1,0 +1,47 @@
+
+.gradient-custom-3 {
+  min-height: 100vh;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.modern-card {
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+  animation: fadeIn 0.4s ease;
+}
+
+.form-control {
+  height: 45px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+/* Button */
+.btn-success {
+  border-radius: 8px;
+  height: 45px;
+  font-weight: 600;
+}
+
+.cursor-pointer {
+  cursor: pointer;
+  color: #007bff;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 576px) {
+  .modern-card {
+    margin: 10px;
+  }
+}

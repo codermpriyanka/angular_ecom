@@ -8,9 +8,9 @@ export class CheckoutServiceService {
 
   constructor(private http:HttpClient) { }
   getCartDetails(userId:any){
-    return this.http.get(`http://localhost:3000/carts?userId=${userId}`)
+    return this.http.get(`https://ecommercedb-1.onrender.com/carts?userId=${userId}`)
   }
   myOrder(val:any){
-    return this.http.post("http://localhost:3000/orders",val)
+    return this.http.post("https://ecommercedb-1.onrender.com/orders",val)
   }
 }

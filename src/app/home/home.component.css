@@ -1,35 +1,121 @@
 .carousel{
 margin:5vh auto;
+border-radius: 10px;
+overflow: hidden;
 }
 .carousel-item img{
     height:650px;
+    object-fit: cover;
+    filter: brightness(0.85);
+}
+.carousel-caption {
+  background: rgba(0, 0, 0, 0.5);
+  padding: 10px 15px;
+  border-radius: 8px;
 }
 
 /* css of Product */
 .product-item{
-    margin-right: 25px;
-    margin-bottom: 20px;
-    border: 1px solid #ddd;
+  margin-bottom: 25px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: none;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
+  background: #fff;
+}
+.product-item :hover{
+  transform: translateY(-6PX);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
 }
 .product-item img{
     width: 100%;
-    height: 200px;
+    height: 220px;
     object-fit: contain;
+    padding: 10px;
+    background: #f9f9f9;
 }
 .product-details{
-    border-top: 1px solid #ddd;
-    border-bottom: 1px solid #ddd;
+  padding: 10px;
+  border: none;
+}
+.product-price h6 {
+  color: #28a745;
+  font-weight: bold;
 }
 .name-head{
-    margin: 0;
-    text-align: center;
-    font-size: 20px;
-    font-weight: 600px;
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 5px;
 }
 .product-item .product-details h6{
     text-align: center;
 }
 .product-footer{
-    display: flex;
-    gap: 1rem;
+  display: flex;
+  gap: 10px;
+  padding: 10px;
 }
+.product-footer a {
+  flex: 1;
+  text-align: center;
+  padding: 6px;
+  font-size: 14px;
+  border-radius: 5px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.product-footer a:first-child {
+  border: 1px solid #007bff;
+  color: #007bff;
+}
+
+.product-footer a:first-child:hover {
+  background: #007bff;
+  color: #fff;
+}
+.product-footer a:last-child {
+  background: #ff6f00;
+  color: #fff;
+}
+
+.product-footer a:last-child:hover {
+  background: #e65c00;
+}
+
+@media (max-width:992px){
+    .carousel-item img {
+        height: 400px;
+      }
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+    .carousel-item img {
+      height: 250px;
+    }
+    .carousel-caption {
+      font-size: 12px;
+      bottom: 10px;
+    }
+    .carousel-caption h5 {
+      font-size: 14px;
+    }
+  }
+  @media (max-width: 576px) {
+    .product-footer {
+      flex-direction: column;
+    }
+    .product-item img {
+      height: 180px;
+    }
+  
+    .name-head {
+      font-size: 14px;
+    }
+    .product-footer a {
+      text-align: center;
+      font-size: 14px;
+    }
+  }

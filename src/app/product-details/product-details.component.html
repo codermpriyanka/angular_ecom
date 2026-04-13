@@ -10,11 +10,11 @@
             <div class="add-details">
                 <button *ngIf="!removeCartBoolean" (click)="addToCart()">Add To Cart</button>
                 <button *ngIf="removeCartBoolean" (click)="removeCart(productList.id)">Remove Cart</button>
-                <button>Buy Now</button>
+                <button (click)="buyNow()">Buy Now</button>
             </div>
             <div class="count-data">
                 <button (click)="handelCart('plus')">+</button>
-                <input type="text"[ngModel]="productQty">
+                <input type="text"[(ngModel)]="productQty">
                 <button (click)="handelCart('minus')">-</button>
             </div>
         </div>

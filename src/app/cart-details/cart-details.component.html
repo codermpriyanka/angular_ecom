@@ -1,41 +1,43 @@
 <div class="container py-4">
-    <h3 class="text-center">Cart Details</h3>
-    <div class="row">
-        <div class="col-lg-8 col-md-12">
-            <div class="card shadow-sm">
-                <div class="card-body">
-                    <!-- product 1 -->
-                    <div class="row" *ngFor="let cardDe of cartDetails">
-                        <div class="col-md-3">
-                            <img src="{{cardDe.productImage}}" alt="" class="img-fluid">
-                        </div>
-                        <div class="col-md-6 d-flex justify-content-center">
-                         <p>Product Name:{{cardDe.productName}}</p>
-                         <p>Product Price:{{cardDe.productPrice}}</p>
-                         <p>Quantity:{{cardDe.quantity}}</p>
-                        </div>
-                        <div class="col-md-3">
-                            <button class="btn sm btn-primary" (click)="removeCart(cardDe.id)">Remove Cart</button>
-                        </div>
-                    </div>
-                 
-               
-                </div>
+  <h3 class="text-center">Cart Details</h3>
+  <div class="row">
+    <div class="col-lg-8 col-md-12">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <!-- product 1 -->
+          <div class="row" *ngFor="let cardDe of cartDetails">
+            <div class="col-md-3">
+              <img src="{{ cardDe.productImage }}" alt="" class="img-fluid" />
             </div>
-        </div>
-        <div class="col-lg-4 col-md-12">
-            <div class="card shadow-sm">
-                <div class="card-header text-center">Summary</div>
-                <div class="card-body">
-                    <p>Amount:{{cartPrice.price}}</p>
-                    <p>Discount:{{cartPrice.discount}}</p>
-                    <p>Tax :{{cartPrice.tax}}</p>
-                    <p>Delivery:{{cartPrice.delivery}}</p>
-                    <p>Total:{{cartPrice.total}}</p>
-                    <button class="btn btn-primary" (click)="checkOut()">Checkout</button>
-                </div>
+            <div class="col-md-6">
+              <p>Product Name:{{ cardDe.productName }}</p>
+              <p>Product Price:{{ cardDe.productPrice }}</p>
+              <p>Quantity:{{ cardDe.quantity }}</p>
             </div>
-            
+            <div class="col-md-3">
+              <button
+                class="btn sm btn-primary"
+                (click)="removeCart(cardDe.id)"
+              >
+                Remove Cart
+              </button>
+            </div>
+          </div>
         </div>
+      </div>
     </div>
+    <div class="col-lg-4 col-md-12">
+      <div class="card shadow-sm">
+        <div class="card-header text-center">Summary</div>
+        <div class="card-body">
+          <p>Amount:Rs {{ cartPrice.price }}</p>
+          <p>Discount:Rs {{ cartPrice.discount }}</p>
+          <p>Tax :Rs {{ cartPrice.tax }}</p>
+          <p>Delivery:Rs {{ cartPrice.delivery }}</p>
+          <p>Total:Rs {{ cartPrice.total }}</p>
+          <button class="btn btn-primary" (click)="checkOut()">Checkout</button>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>

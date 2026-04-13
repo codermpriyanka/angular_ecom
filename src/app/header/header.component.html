@@ -24,9 +24,12 @@
                     <a routerLink="/user-auth" class="nav-link">Login/SignUP</a>
                 </li>
                 <li class="nav-item">
-                    <a routerLink="cart-page" class="nav-link">Cart
+                    <!-- <a routerLink="cart-page" class="nav-link">Cart
                         <span *ngIf="cartCount>0">
-                        {{cartCount}}</span></a>
+                        {{cartCount}}</span></a> -->
+                        <a (click)="cartOpen()" class="nav-link">
+                        Cart<span *ngIf="cartCount>0">{{cartCount}}</span>
+                       </a>
                 </li>
             </ul>
             <ul *ngSwitchCase="'seller'" class="navbar-nav ml-auto">
@@ -54,7 +57,7 @@
                 <li  *ngIf="loginUser" class="nav-item">
                     <a routerLink='/' class="nav-link">{{loginUser}}</a>
                 </li>
-                <li *ngIf="loginUser" 2class="nav-item">
+                <li *ngIf="loginUser" class="nav-item">
                     <a routerLink="my-order" class="nav-link">My Order</a>
                 </li>
                 <li class="nav-item">
@@ -64,6 +67,7 @@
                     <a [routerLink]="cartCount>0? 'cart-page':'null'" class="nav-link">
                         Cart<span *ngIf="cartCount>0">{{cartCount}}</span>
                        </a>
+                       
                 </li>
             </ul>
         </div>

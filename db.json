@@ -34,7 +34,7 @@
       "productCategory": "Electronics",
       "prouctDesc": "Laptop of cateogory",
       "productImage": "assets/images/image3.jpg",
-      "productPrice": "780000",
+      "productPrice": "78,000",
       "id": 1
     },
     {
@@ -42,7 +42,7 @@
       "productCategory": "Electronics",
       "prouctDesc": "Mobile",
       "productImage": "assets/images/mobile.jpg",
-      "productPrice": "175000",
+      "productPrice": "1,75,000",
       "id": 2
     },
     {
@@ -50,7 +50,7 @@
       "productCategory": "Electronics",
       "prouctDesc": "Electronics ",
       "productImage": "assets/images/tv i.jpg",
-      "productPrice": "33000",
+      "productPrice": "33,000",
       "id": 3
     },
     {
@@ -58,7 +58,7 @@
       "productCategory": "Gaming",
       "prouctDesc": "Gaming equipement",
       "productImage": "assets/images/ps.png",
-      "productPrice": "10000",
+      "productPrice": "10,000",
       "id": 4
     },
     {
@@ -90,7 +90,7 @@
       "productCategory": "Electronics",
       "prouctDesc": "Watch",
       "productImage": "assets/images/watch.jpg",
-      "productPrice": "20000",
+      "productPrice": "20,000",
       "id": 8
     },
     {
@@ -106,7 +106,7 @@
       "productCategory": "Mobile",
       "prouctDesc": "Mobile",
       "productImage": "assets/images/mobile1.jpeg",
-      "productPrice": "20000",
+      "productPrice": "20,000",
       "id": 10
     },
     {
@@ -114,7 +114,7 @@
       "productCategory": "Mobile",
       "prouctDesc": "Mobile",
       "productImage": "assets/images/mobile2.png",
-      "productPrice": "75000",
+      "productPrice": "75,000",
       "id": 11
     },
     {
@@ -122,109 +122,19 @@
       "productCategory": "Mobile",
       "prouctDesc": "Mobile",
       "productImage": "assets/images/mobile3.png",
-      "productPrice": "50000",
+      "productPrice": "50,000",
       "id": 12
     }
   ],
   "users": [
     {
-      "firstName": "op",
-      "lastName": "opl",
-      "mobileNumber": "888",
-      "emailId": "",
-      "password": "hhh",
-      "confirmPassword": "hijik",
-      "id": 1
-    },
-    {
-      "firstName": "a",
-      "lastName": "b",
-      "mobileNumber": "c",
-      "emailId": "d",
-      "password": "e",
-      "confirmPassword": "f",
-      "id": 2
-    },
-    {
-      "firstName": "k",
-      "lastName": "l",
-      "mobileNumber": "m",
-      "emailId": "n",
-      "password": "o",
-      "confirmPassword": "p",
-      "id": 3
-    },
-    {
-      "firstName": "i",
-      "lastName": "m",
-      "mobileNumber": "p",
-      "emailId": "n",
-      "password": "k",
-      "confirmPassword": "j",
-      "id": 4
-    },
-    {
-      "firstName": "",
-      "lastName": "",
-      "mobileNumber": "",
-      "emailId": "",
-      "password": "",
-      "confirmPassword": "",
-      "id": 5
-    },
-    {
-      "firstName": "pp",
-      "lastName": "ll",
-      "mobileNumber": "mm",
-      "emailId": "nn",
-      "password": "oo",
-      "confirmPassword": "pp",
-      "id": 6
-    },
-    {
-      "firstName": "pt",
-      "lastName": "ui",
-      "mobileNumber": "77",
-      "emailId": "uu",
-      "password": "tt",
-      "confirmPassword": "uu",
-      "id": 7
-    },
-    {
-      "firstName": "priyanka",
-      "lastName": "muduli",
-      "mobileNumber": "89898989",
-      "emailId": "priya@gmail.com",
-      "password": "890",
-      "confirmPassword": "890",
-      "id": 8
-    },
-    {
-      "firstName": "Lucky",
-      "lastName": "Lucky",
-      "mobileNumber": "78940656788",
-      "emailId": "lucky@gmail.com",
-      "password": "1111",
-      "confirmPassword": "1111",
-      "id": 9
-    },
-    {
-      "firstName": "raj",
-      "lastName": "raj",
-      "mobileNumber": "7898",
-      "emailId": "raj@gmail.com",
-      "password": "678",
-      "confirmPassword": "678",
-      "id": 10
-    },
-    {
-      "firstName": "tir",
-      "lastName": "tir",
+      "firstName": "Priyanka",
+      "lastName": "Priyanka",
       "mobileNumber": "6789",
       "emailId": "priyankam@gmail.com",
       "password": "Priyanka@123",
       "confirmPassword": "Priyanka@123",
-      "id": 11
+      "id": 1
     },
     {
       "firstName": "Pink",
@@ -233,26 +143,30 @@
       "emailId": "pink@gmail.com",
       "password": "Pink@12345",
       "confirmPassword": "Pink@12345",
-      "id": 12
-    }
-  ],
-  "carts": [],
-  "orders": [
-    {
-      "emailId": "luck@gmail.com",
-      "address": "dft",
-      "contact": "77777",
-      "cartPrice": 194875,
-      "userId": 11,
-      "id": 3
+      "id": 2
     },
     {
-      "emailId": "",
-      "address": "",
-      "contact": "",
-      "cartPrice": 229525,
-      "userId": 11,
-      "id": 4
+      "firstName": "Ram",
+      "lastName": "Ram",
+      "mobileNumber": "7878787878",
+      "emailId": "ram@gmail.com",
+      "password": "Ram@78940612",
+      "confirmPassword": "Ram@78940612",
+      "id": 3
     }
-  ]
+  ],
+  "carts": [
+    {
+      "productName": "I phone 17 Pro",
+      "productCategory": "Electronics",
+      "prouctDesc": "Mobile",
+      "productImage": "assets/images/mobile.jpg",
+      "productPrice": "1,75,000",
+      "quantity": 1,
+      "userId": 1,
+      "productId": 2,
+      "id": 1
+    }
+  ],
+  "orders": []
 }

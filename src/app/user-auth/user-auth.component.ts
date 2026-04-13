@@ -45,7 +45,7 @@ sucessMsg=new BehaviorSubject({})
   signupUserData(){
     this.UserServiceService.userSignupDatas().subscribe((res:any)=>{
       this.userSignupArray=res
-      console.log(res)
+      console.log(res, "user signup array")
     })
   }
   submitUserSignup(){
@@ -71,6 +71,7 @@ sucessMsg=new BehaviorSubject({})
       console.log(this.userLogindata ,"loginData")
       localStorage.setItem("user",JSON.stringify(this.userLogindata[0].firstName))
       localStorage.setItem("loggedinUser",JSON.stringify( this.userLogindata))
+      localStorage.setItem('auth',JSON.stringify(res))
       if(res){
 this.router.navigate(['/'])
 this.localToRemoteCart()
